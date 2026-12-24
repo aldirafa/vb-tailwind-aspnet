@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json.schemastore.org/template",
+  "author": "VbTailwind contributors",
+  "classifications": [ "Web", "ASP.NET", "Tailwind CSS" ],
+  "identity": "VbTailwind.Web.VisualBasic.1.0",
+  "groupIdentity": "VbTailwind.Web",
+  "name": "ASP.NET Core Web App with Tailwind CSS",
+  "description": "A website written entirely in Visual Basic: pages are XML literals, and Tailwind CSS is compiled on every build without Node.js.",
+  "shortName": "vbtailwind",
+  "defaultName": "WebApplication",
+  "tags": { "language": "VB", "type": "project" },
+  "sourceName": "VbTailwindApp",
+  "preferNameDirectory": true,
+  "sources": [
+    {
+      "modifiers": [
+        { "exclude": [ "**/bin/**", "**/obj/**", "**/.vs/**", "**/*.user", ".template.config/**", "wwwroot/css/app.css" ] }
+      ]
+    }
+  ],
+  "forms": { "identity": { "identifier": "identity" } },
+  "symbols": {
+    "rootNamespace": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "safe_namespace",
+      "replaces": "VbTailwindRootNamespace"
+    },
+    "siteName": {
+      "type": "derived",
+      "valueSource": "name",
+      "valueTransform": "identity",
+      "replaces": "VB Tailwind App"
+    },
+    "httpPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": { "low": 5000, "high": 5300 },
+      "replaces": "5080"
+    },
+    "httpsPort": {
+      "type": "generated",
+      "generator": "port",
+      "parameters": { "low": 7000, "high": 7300 },
+      "replaces": "7080"
+    },
+    "skipRestore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "displayName": "Skip restore",
+      "description": "Do not restore the project after creating it."
+    }
+  },
+  "primaryOutputs": [ { "path": "VbTailwindApp.vbproj" } ],
+  "postActions": [
+    {
+      "id": "restore",
+      "condition": "(!skipRestore)",
+      "description": "Restore NuGet packages required by this project.",
+      "manualInstructions": [ { "text": "Run 'dotnet restore'" } ],
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "continueOnError": true
+    }
+  ]
+}

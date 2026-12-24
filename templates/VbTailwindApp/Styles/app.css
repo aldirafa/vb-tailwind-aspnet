@@ -1,0 +1,24 @@
+/* source(none) turns off automatic scanning; the lines below list what Tailwind reads. */
+@import "tailwindcss" source(none);
+@source "../Pages/**/*.vb";
+@source "../Components/**/*.vb";
+@source "../wwwroot/**/*.{html,js}";
+
+/* Design tokens. Each one becomes utilities: --color-navy gives bg-navy, text-navy, ... */
+@theme {
+  --font-sans: Tahoma, Verdana, "DejaVu Sans", sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+
+  --color-ink: #1a1c2c;
+  --color-navy: #1f2a8c;
+  --color-navy-deep: #151d66;
+  --color-teal: #0b7f7c;
+  --color-face: #e9ebf0;
+  --color-tooltip: #fff8c9;
+}
+
+/* The dotted grid of the Visual Basic form designer. */
+@utility designer-grid {
+  background-image: radial-gradient(circle, #8f97ad 1px, transparent 1.2px);
+  background-size: 14px 14px;
+}
