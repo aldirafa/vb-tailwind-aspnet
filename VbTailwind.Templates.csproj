@@ -3,13 +3,19 @@
   <!-- Only packs the templates folder. dotnet pack output: artifacts/ -->
   <PropertyGroup>
     <PackageType>Template</PackageType>
-    <PackageId>VbTailwind.Templates</PackageId>
+    <PackageId>aldirafa.VbTailwind</PackageId>
+    <!-- The release workflow replaces this with the version in the tag. -->
     <PackageVersion>0.1.0</PackageVersion>
     <Title>Visual Basic web templates with Tailwind CSS</Title>
-    <Authors>VbTailwind contributors</Authors>
+    <Authors>aldirafa</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/aldirafa/vb-tailwind-aspnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/aldirafa/vb-tailwind-aspnet.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon.png</PackageIcon>
     <Description>ASP.NET Core website template for Visual Basic, with Tailwind CSS built in. No Node.js needed.</Description>
     <PackageTags>dotnet-new;templates;visual-basic;vb;aspnetcore;tailwindcss</PackageTags>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReadmeFile>nuget-readme.md</PackageReadmeFile>
     <PackageOutputPath>artifacts</PackageOutputPath>
     <TargetFramework>net10.0</TargetFramework>
     <IncludeContentInPack>true</IncludeContentInPack>
@@ -23,7 +29,8 @@
   <ItemGroup>
     <Content Include="templates/**/*"
              Exclude="templates/**/bin/**;templates/**/obj/**;templates/**/.vs/**;templates/**/*.user;templates/*/wwwroot/css/app.css" />
-    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="docs/nuget-readme.md" Pack="true" PackagePath="/" />
+    <None Include="templates/VbTailwindApp/.template.config/icon.png" Pack="true" PackagePath="/" />
   </ItemGroup>
 
 </Project>

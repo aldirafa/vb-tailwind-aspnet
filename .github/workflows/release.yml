@@ -1,0 +1,54 @@
+# Publishes to nuget.org when a tag such as v0.1.0 is pushed.
+# Uses Trusted Publishing, so there is no API key to store. The policy on nuget.org:
+#   owner aldirafa, repository vb-tailwind-aspnet, workflow file release.yml
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # create the GitHub release
+  id-token: write # sign in to nuget.org
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Pack with the version from the tag
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME is not a version such as v1.2.3 or v1.2.3-beta.1"
+            exit 1
+          fi
+          dotnet pack -p:PackageVersion="$version"
+
+      - name: Test the package
+        run: .github/scripts/smoke-test.sh artifacts/*.nupkg
+
+      - name: Sign in to nuget.org
+        id: nuget
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          # Set the repository variable NUGET_USER if the nuget.org name is different.
+          user: ${{ vars.NUGET_USER || github.repository_owner }}
+
+      - name: Publish to nuget.org
+        env:
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push artifacts/*.nupkg --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          [[ "$GITHUB_REF_NAME" == *-* ]] && flags+=(--prerelease)
+          gh release create "$GITHUB_REF_NAME" artifacts/*.nupkg --verify-tag --generate-notes "${flags[@]}"

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/template",
-  "author": "VbTailwind contributors",
+  "author": "aldirafa",
   "classifications": [ "Web", "ASP.NET", "Tailwind CSS" ],
   "identity": "VbTailwind.Web.VisualBasic.1.0",
   "groupIdentity": "VbTailwind.Web",

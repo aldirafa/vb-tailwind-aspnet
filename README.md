@@ -1,17 +1,35 @@
-# vb-tailwind-aspnet
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="vb-tailwind-aspnet: websites in Visual Basic, styled with Tailwind CSS, without Node.js. A VB function returns an XML literal, and the message box it renders is shown below it.">
+</p>
 
-A `dotnet new` and Visual Studio template for ASP.NET Core websites written in Visual Basic, styled with Tailwind CSS. It needs the .NET 10 SDK and no Node.js.
+[![CI](https://github.com/aldirafa/vb-tailwind-aspnet/actions/workflows/ci.yml/badge.svg)](https://github.com/aldirafa/vb-tailwind-aspnet/actions/workflows/ci.yml)
+
+A project template for Visual Studio and `dotnet new`. It creates an ASP.NET Core website where every page is a Visual Basic function, and Tailwind CSS is compiled as part of the normal build.
+
+<p align="center">
+  <img src="./assets/readme/home.png" width="100%" alt="The home page of a new project: a heading on the left, and on the right a Form1 window on a dotted grid that has just answered Hello, Budi!">
+</p>
+
+<p align="center"><em>The home page of a new project. The form runs on the server.</em></p>
 
 ## Install
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), which comes with Visual Studio 2026.
+
+The first NuGet release is being prepared. Until it is out, build the template from source:
 
 ```
 git clone https://github.com/aldirafa/vb-tailwind-aspnet.git
 cd vb-tailwind-aspnet
 dotnet pack
-dotnet new install artifacts/VbTailwind.Templates.0.1.0.nupkg
+dotnet new install artifacts/aldirafa.VbTailwind.0.1.0.nupkg
 ```
 
-Restart Visual Studio, choose **Create a new project** and search for "Tailwind". Or, in a terminal:
+## Create a website
+
+**In Visual Studio:** restart it, choose **Create a new project** and search for "Tailwind".
+
+**In a terminal:**
 
 ```
 dotnet new vbtailwind -lang VB -o MySite
@@ -19,28 +37,34 @@ cd MySite
 dotnet watch --no-hot-reload
 ```
 
-Each save rebuilds the CSS and restarts the site. Without `--no-hot-reload`, edits to `Styles/app.css` alone are not picked up. In Visual Studio, build or run again after an edit.
+The first build downloads the Tailwind CLI (over 100 MB), checks its SHA-256 and keeps it for your other projects.
 
-The first build downloads the Tailwind CLI (over 100 MB) from GitHub, checks its SHA-256 and caches it for later projects.
+## How it works
 
-## Work on the template
+Visual Basic can hold markup directly in code, as XML literals:
 
-`templates/VbTailwindApp` is a normal project. Open `VbTailwindApp.vbproj`, run it and edit it; the same files are what the template ships. Then package it:
-
-```
-dotnet pack
-dotnet new uninstall VbTailwind.Templates
-dotnet new install artifacts/VbTailwind.Templates.0.1.0.nupkg
+```vb
+Public Function Notice(message As String) As XElement
+    Return <div role="status" class="border bg-tooltip px-4 py-3"><%= message %></div>
+End Function
 ```
 
-Uninstall first when the version number is unchanged. Installing over it with `--force` can register the template twice, and `dotnet new` then fails.
+1. **Tailwind reads your `.vb` files** during the build and writes only the classes it finds to `wwwroot/css/app.css`.
+2. **ASP.NET Core calls your function** when someone opens the page.
+3. **A small renderer writes HTML5**, and encodes every value you insert.
 
-## Writing pages
+A new project includes a layout, buttons, form fields, a contact form with validation and antiforgery protection, and pages for 404 and server errors.
 
-- **Class names must appear in full.** Tailwind reads `.vb` files as text. `If(ok, "bg-green-600", "bg-red-600")` works; `"bg-" & color` does not.
-- **XML literals are XML.** Close every tag (`<br/>`), quote every attribute, and give every attribute a value (`required="required"`).
-- **Use numeric entities.** `&#160;` works; `&nbsp;` does not.
-- **Whitespace between two tags is dropped.** Write `<%= " " %>` where a space matters.
-- **Omit an attribute** by giving it the value `Nothing`: `disabled=<%= If(locked, "disabled", Nothing) %>`.
-- **Text is always encoded.** For trusted markup or inline scripts use `<![CDATA[...]]>` or `Html.Raw`, never with user input.
-- **Every POST form needs** `<%= Html.AntiforgeryToken(context) %>`.
+## Good to know
+
+- Write class names in full. `If(ok, "bg-green-600", "bg-red-600")` works; `"bg-" & color` does not.
+- XML literals are stricter than HTML: write `<br/>` and `&#160;`, not `<br>` and `&nbsp;`.
+- ASP.NET Core has no official Visual Basic templates, and Razor (`.cshtml`) supports only C#. This template uses neither Razor nor Blazor.
+
+## Documentation
+
+The [wiki](https://github.com/aldirafa/vb-tailwind-aspnet/wiki) covers [writing pages](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Writing-pages), [forms](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Forms), [Tailwind](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Tailwind-CSS), [publishing](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Publishing-a-site) and [troubleshooting](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Troubleshooting). To change the template itself, see [Working on the template](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Working-on-the-template).
+
+## License
+
+[MIT](LICENSE)

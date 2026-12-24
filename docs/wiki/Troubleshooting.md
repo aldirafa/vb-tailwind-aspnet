@@ -1,0 +1,22 @@
+**The template is not in Visual Studio.** Restart Visual Studio. Check that `dotnet new list vbtailwind` shows it in a terminal, and that the language filter is not set to C#.
+
+**`Could not find the template package containing template`.** The template is registered twice, for example after installing over it with `--force`, or because of an earlier package name. Uninstall and install again:
+
+```
+dotnet new uninstall VbTailwind.Templates
+dotnet new uninstall aldirafa.VbTailwind
+```
+
+A "not found" message from one of them is fine.
+
+**A class has no effect.** Check that the full name is in a `.vb` file in `Pages` or `Components`. See [Tailwind CSS](Tailwind-CSS). Then reload the page without the cache (Ctrl+F5).
+
+**Edits to `app.css` do not show.** Use `dotnet watch --no-hot-reload`, or build again in Visual Studio.
+
+**The first build cannot download Tailwind.** Allow `github.com` and `release-assets.githubusercontent.com` in your firewall or proxy. Or download the CLI yourself and set `TailwindCliPath`.
+
+**The hash of the download does not match.** Do not skip the check. Build again; if it repeats, make sure that `TailwindVersion` and the hashes in `build/Tailwind.targets` belong to the same release.
+
+**A form post returns 400.** Add `<%= Html.AntiforgeryToken(context) %>` inside the form.
+
+**`Put the content of <script> in a CDATA section`.** See [raw markup and scripts](Writing-pages#raw-markup-and-scripts).
