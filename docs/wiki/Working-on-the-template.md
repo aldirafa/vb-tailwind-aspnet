@@ -9,7 +9,7 @@ git clone https://github.com/aldirafa/vb-tailwind-aspnet.git
 ```
 dotnet pack
 dotnet new uninstall aldirafa.VbTailwind
-dotnet new install artifacts/aldirafa.VbTailwind.0.1.0.nupkg
+dotnet new install artifacts/aldirafa.VbTailwind.0.1.1.nupkg
 ```
 
 Uninstall first. Installing the same version over itself with `--force` can register the template twice.

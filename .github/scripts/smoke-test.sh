@@ -14,6 +14,11 @@ dotnet new vbtailwind -lang VB -n "Toko Kopi" -o "$project" --skipRestore
 dotnet build "$project" -warnaserror
 
 cd "$project"
+
+# .NET ignores launchSettings.json outside this folder, which is "My Project" in Visual Basic.
+settings="$(dotnet msbuild -getProperty:AppDesignerFolder | tr -d '\r')/launchSettings.json"
+if [[ -f "$settings" ]]; then echo "ok: launch settings are in $settings"; else echo "FAILED: $settings is missing"; exit 1; fi
+
 ASPNETCORE_ENVIRONMENT=Development dotnet "bin/Debug/net10.0/Toko Kopi.dll" --urls "$url" &
 server=$!
 trap 'kill $server 2>/dev/null || true' EXIT

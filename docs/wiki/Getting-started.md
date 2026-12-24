@@ -29,6 +29,7 @@ The first build downloads the Tailwind CLI (over 100 MB) from GitHub and checks 
 | `Program.vb` | Starts the site and lists its routes |
 | `Pages/` | One module per page |
 | `Components/` | The layout and the parts that pages share |
+| `My Project/launchSettings.json` | The ports and environment used while developing |
 | `Styles/app.css` | Tailwind settings, colors and fonts |
 | `Web/` | Turns XML literals into HTML |
 | `build/Tailwind.targets` | The Tailwind version and the build step |

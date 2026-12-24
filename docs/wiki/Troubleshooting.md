@@ -9,6 +9,8 @@ dotnet new uninstall aldirafa.VbTailwind
 
 A "not found" message from one of them is fine.
 
+**The site runs in Production, or not on the port in `launchSettings.json`.** Projects made with version 0.1.0 have this file in the wrong folder. Move `Properties/launchSettings.json` to `My Project/launchSettings.json`. .NET looks only there in Visual Basic projects.
+
 **A class has no effect.** Check that the full name is in a `.vb` file in `Pages` or `Components`. See [Tailwind CSS](Tailwind-CSS). Then reload the page without the cache (Ctrl+F5).
 
 **Edits to `app.css` do not show.** Use `dotnet watch --no-hot-reload`, or build again in Visual Studio.
