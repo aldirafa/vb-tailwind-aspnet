@@ -3,6 +3,7 @@
 </p>
 
 [![CI](https://github.com/aldirafa/vb-tailwind-aspnet/actions/workflows/ci.yml/badge.svg)](https://github.com/aldirafa/vb-tailwind-aspnet/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/aldirafa.VbTailwind)](https://www.nuget.org/packages/aldirafa.VbTailwind)
 
 A project template for Visual Studio and `dotnet new`. It creates an ASP.NET Core website where every page is a Visual Basic function, and Tailwind CSS is compiled as part of the normal build.
 
@@ -16,14 +17,11 @@ A project template for Visual Studio and `dotnet new`. It creates an ASP.NET Cor
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), which comes with Visual Studio 2026.
 
-The first NuGet release is being prepared. Until it is out, build the template from source:
+```
+dotnet new install aldirafa.VbTailwind
+```
 
-```
-git clone https://github.com/aldirafa/vb-tailwind-aspnet.git
-cd vb-tailwind-aspnet
-dotnet pack
-dotnet new install artifacts/aldirafa.VbTailwind.0.1.0.nupkg
-```
+To build the template from source instead, see [Working on the template](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Working-on-the-template).
 
 ## Create a website
 

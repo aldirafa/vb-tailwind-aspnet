@@ -1,3 +1,7 @@
+```
+git clone https://github.com/aldirafa/vb-tailwind-aspnet.git
+```
+
 `templates/VbTailwindApp` is a normal project and also the source of the template. Open `VbTailwindApp.vbproj`, run it and edit it.
 
 ## Try your changes as a template
