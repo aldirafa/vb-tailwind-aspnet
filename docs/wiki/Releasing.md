@@ -14,7 +14,9 @@ The workflow uses [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-o
    | Workflow file | `release.yml` |
    | Environment | Leave empty |
 
-3. If your nuget.org name is not `aldirafa`, add a repository variable `NUGET_USER` with your name, under **Settings > Secrets and variables > Actions > Variables**.
+   Enter the repository name only, not its URL.
+
+The workflow signs in as the nuget.org user `oichidan`. In a fork, change `user` in `.github/workflows/release.yml`.
 
 ## Every release
 
@@ -22,6 +24,8 @@ The workflow uses [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-o
 git tag v0.1.0
 git push origin v0.1.0
 ```
+
+Or, on GitHub, choose **Releases > Draft a new release**, create the tag there and publish.
 
 The version comes from the tag. A tag such as `v0.2.0-beta.1` makes a prerelease.
 

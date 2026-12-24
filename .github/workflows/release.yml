@@ -37,8 +37,7 @@ jobs:
         id: nuget
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
         with:
-          # Set the repository variable NUGET_USER if the nuget.org name is different.
-          user: ${{ vars.NUGET_USER || github.repository_owner }}
+          user: oichidan # the nuget.org profile that owns the policy
 
       - name: Publish to nuget.org
         env:
@@ -51,4 +50,9 @@ jobs:
         run: |
           flags=()
           [[ "$GITHUB_REF_NAME" == *-* ]] && flags+=(--prerelease)
-          gh release create "$GITHUB_REF_NAME" artifacts/*.nupkg --verify-tag --generate-notes "${flags[@]}"
+          # The release already exists when the tag was made on the Releases page.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" artifacts/*.nupkg --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" artifacts/*.nupkg --verify-tag --generate-notes "${flags[@]}"
+          fi
