@@ -59,6 +59,8 @@ A new project includes a layout, buttons, form fields, a contact form with valid
 - XML literals are stricter than HTML: write `<br/>` and `&#160;`, not `<br>` and `&nbsp;`.
 - ASP.NET Core has no official Visual Basic templates, and Razor (`.cshtml`) supports only C#. This template uses neither Razor nor Blazor.
 
+- If Visual Studio puts the solution in a folder above the project, move `.gitignore` to the solution folder. Otherwise Git sees the `.vs` folder there.
+
 ## Documentation
 
 The [wiki](https://github.com/aldirafa/vb-tailwind-aspnet/wiki) covers [writing pages](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Writing-pages), [forms](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Forms), [Tailwind](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Tailwind-CSS), [publishing](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Publishing-a-site) and [troubleshooting](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Troubleshooting). To change the template itself, see [Working on the template](https://github.com/aldirafa/vb-tailwind-aspnet/wiki/Working-on-the-template).

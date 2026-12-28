@@ -119,14 +119,17 @@
   </Target>
 
   <!-- On a fresh clone the CSS does not exist when the project is evaluated, so add it by hand;
-       otherwise the first build or publish would not serve it. -->
+       otherwise the first build or publish would not serve it. Leave an existing item alone:
+       replacing it can make a later build fail with "Two assets found targeting the same path". -->
   <Target Name="IncludeTailwindOutput"
           DependsOnTargets="BuildTailwind"
           BeforeTargets="BeforeBuild;AssignTargetPaths;ResolveProjectStaticWebAssets"
           Condition="'$(DesignTimeBuild)' != 'true'">
     <ItemGroup>
-      <Content Remove="$(TailwindOutput)" />
-      <Content Include="$(TailwindOutput)" CopyToPublishDirectory="PreserveNewest" />
+      <!-- No Condition here: "dotnet new" evaluates it and drops the line from new projects. -->
+      <_TailwindMissing Include="$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(TailwindOutput)'))" />
+      <_TailwindMissing Remove="@(Content->'%(FullPath)')" />
+      <Content Include="@(_TailwindMissing->'$(TailwindOutput)')" CopyToPublishDirectory="PreserveNewest" />
     </ItemGroup>
   </Target>
 </Project>

@@ -11,6 +11,12 @@ A "not found" message from one of them is fine.
 
 **The site runs in Production, or not on the port in `launchSettings.json`.** Projects made with version 0.1.0 have this file in the wrong folder. Move `Properties/launchSettings.json` to `My Project/launchSettings.json`. .NET looks only there in Visual Basic projects.
 
+**`Two assets found targeting the same path with incompatible asset kinds`.** Projects made with version 0.1.0 or 0.1.1 can fail like this after a CSS change. In the target `IncludeTailwindOutput`, replace the `<ItemGroup>` with [the current one](https://github.com/aldirafa/vb-tailwind-aspnet/blob/main/templates/VbTailwindApp/build/Tailwind.targets).
+
+**`Failed to determine the https port for redirect`.** The site runs without HTTPS while `RequireHttps` is on. See [Publishing a site](Publishing-a-site#things-to-check).
+
+**Git shows a `.vs` folder.** Visual Studio put the solution in a folder above the project. Move `.gitignore` from the project folder to the solution folder.
+
 **A class has no effect.** Check that the full name is in a `.vb` file in `Pages` or `Components`. See [Tailwind CSS](Tailwind-CSS). Then reload the page without the cache (Ctrl+F5).
 
 **Edits to `app.css` do not show.** Use `dotnet watch --no-hot-reload`, or build again in Visual Studio.

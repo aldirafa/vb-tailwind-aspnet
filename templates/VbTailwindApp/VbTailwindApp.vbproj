@@ -13,6 +13,7 @@
   <ItemGroup>
     <Import Include="Microsoft.AspNetCore.Builder" />
     <Import Include="Microsoft.AspNetCore.Http" />
+    <Import Include="Microsoft.Extensions.Configuration" />
     <Import Include="Microsoft.Extensions.DependencyInjection" />
     <Import Include="Microsoft.Extensions.Hosting" />
     <Import Include="System.Threading.Tasks" />

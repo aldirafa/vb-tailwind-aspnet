@@ -13,6 +13,13 @@ dotnet new install "$package"
 dotnet new vbtailwind -lang VB -n "Toko Kopi" -o "$project" --skipRestore
 dotnet build "$project" -warnaserror
 
+# "dotnet new" can drop lines from MSBuild files when it evaluates their conditions.
+if diff "$(dirname "$0")/../../templates/VbTailwindApp/build/Tailwind.targets" "$project/build/Tailwind.targets"; then
+  echo "ok: the build file is unchanged"
+else
+  echo "FAILED: dotnet new changed build/Tailwind.targets"; exit 1
+fi
+
 cd "$project"
 
 # .NET ignores launchSettings.json outside this folder, which is "My Project" in Visual Basic.

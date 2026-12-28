@@ -40,12 +40,12 @@ Namespace Web
             Return <input type="hidden" name=<%= tokens.FormFieldName %> value=<%= tokens.RequestToken %>/>
         End Function
 
-        ''' <summary>Maps a GET route to a function that returns a page.</summary>
+        ''' <summary>Maps GET and HEAD requests to a function that returns a page.</summary>
         <Extension>
         Public Function MapPage(routes As IEndpointRouteBuilder, pattern As String,
                                 render As Func(Of HttpContext, XElement)) As IEndpointConventionBuilder
             Dim handler As RequestDelegate = Function(context) Page(render(context)).ExecuteAsync(context)
-            Return routes.MapGet(pattern, handler)
+            Return routes.MapMethods(pattern, {"GET", "HEAD"}, handler)
         End Function
 
     End Module

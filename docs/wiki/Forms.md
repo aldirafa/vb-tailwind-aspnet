@@ -11,7 +11,7 @@ Public Class ContactForm
 End Class
 ```
 
-**The markup** includes the antiforgery token. Without it, ASP.NET Core refuses the post with status 400:
+**The markup** includes the antiforgery token. Without it, or when it is no longer valid, ASP.NET Core refuses the post with status 400 and the visitor sees "The form was not sent":
 
 ```vb
 <form method="post" action="/contact">

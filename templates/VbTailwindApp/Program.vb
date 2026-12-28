@@ -8,10 +8,17 @@ Module Program
 
         If Not app.Environment.IsDevelopment() Then
             app.UseExceptionHandler(Sub(branch) branch.Run(AddressOf ErrorPage.WriteAsync))
-            app.UseHsts()
-            app.UseHttpsRedirection()
+
+            ' Set RequireHttps to false in appsettings.json for a site without HTTPS,
+            ' or behind a proxy that handles it.
+            If app.Configuration.GetValue("RequireHttps", True) Then
+                app.UseHsts()
+                app.UseHttpsRedirection()
+            End If
         End If
 
+        ' Fills in responses that would be blank, such as a form refused by the antiforgery check.
+        app.UseStatusCodePages(AddressOf ErrorPage.WriteStatusAsync)
         app.UseAntiforgery()
         app.MapStaticAssets()
 
