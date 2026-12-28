@@ -19,21 +19,47 @@ cd "$project"
 settings="$(dotnet msbuild -getProperty:AppDesignerFolder | tr -d '\r')/launchSettings.json"
 if [[ -f "$settings" ]]; then echo "ok: launch settings are in $settings"; else echo "FAILED: $settings is missing"; exit 1; fi
 
-ASPNETCORE_ENVIRONMENT=Development dotnet "bin/Debug/net10.0/Toko Kopi.dll" --urls "$url" &
-server=$!
-trap 'kill $server 2>/dev/null || true' EXIT
+echo "Rebuilding after a change to the CSS"
+sed -i 's/#1f2a8c/#123456/' Styles/app.css
+dotnet build -warnaserror
+dotnet build -warnaserror
+grep -q '#123456' wwwroot/css/app.css && echo "ok: the new color is in the CSS"
 
-for _ in $(seq 30); do
-  curl -sf -o /dev/null "$url/" && break
-  sleep 1
-done
+echo "Publishing from a clean folder"
+rm -rf bin obj wwwroot/css
+dotnet publish -c Release -o "$work/out" -warnaserror
+cd "$work/out"
+
+server=
+stop() { [[ -z "$server" ]] || { kill "$server" 2>/dev/null; wait "$server" 2>/dev/null; } || true; server=; }
+trap stop EXIT
+
+start() { # KEY=value settings
+  stop
+  env ASPNETCORE_HTTPS_PORT=443 "$@" dotnet "Toko Kopi.dll" --urls "$url" &
+  server=$!
+  for _ in $(seq 30); do
+    curl -s -o /dev/null "$url/" && return
+    sleep 1
+  done
+  echo "FAILED: the site did not start"; exit 1
+}
 
 check() { # description, expected, actual
   if [[ "$3" == *"$2"* ]]; then echo "ok: $1"; else echo "FAILED: $1 (wanted '$2')"; exit 1; fi
 }
+status() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 
+start RequireHttps=true
+check "production redirects to HTTPS" "307" "$(status "$url/")"
+
+start RequireHttps=false
+check "HTTPS can be turned off" "200" "$(status "$url/")"
+check "HEAD works on a page" "200" "$(status -I "$url/")"
 check "home page shows the project name" "<title>Toko Kopi</title>" "$(curl -s "$url/")"
 check "input is encoded" "Hello, &lt;b&gt;!" "$(curl -s "$url/?name=%3Cb%3E")"
 check "CSS has classes from the VB files" ".bg-navy" "$(curl -s "$url/css/app.css")"
-check "unknown page is a 404" "404" "$(curl -s -o /dev/null -w '%{http_code}' "$url/nope")"
-check "post without a token is refused" "400" "$(curl -s -o /dev/null -w '%{http_code}' -d 'Name=a' "$url/contact")"
+check "unknown page is a 404" "404" "$(status "$url/nope")"
+check "unknown file is a 404 with a page" "Page not found" "$(curl -s "$url/nope.png")"
+check "post without a token is refused" "400" "$(status -d 'Name=a' "$url/contact")"
+check "a refused post explains itself" "The form was not sent" "$(curl -s -d 'Name=a' "$url/contact")"
