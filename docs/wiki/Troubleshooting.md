@@ -15,6 +15,12 @@ A "not found" message from one of them is fine.
 
 **`Failed to determine the https port for redirect`.** The site runs without HTTPS while `RequireHttps` is on. See [Publishing a site](Publishing-a-site#things-to-check).
 
+**`NETSDK1198`: a publish profile was not found.** Projects made with version 0.1.2 or earlier need this line in the first `<PropertyGroup>` of the `.vbproj` file:
+
+```xml
+<AppDesignerFolder>My Project</AppDesignerFolder>
+```
+
 **Git shows a `.vs` folder.** Visual Studio put the solution in a folder above the project. Move `.gitignore` from the project folder to the solution folder.
 
 **A class has no effect.** Check that the full name is in a `.vb` file in `Pages` or `Components`. See [Tailwind CSS](Tailwind-CSS). Then reload the page without the cache (Ctrl+F5).

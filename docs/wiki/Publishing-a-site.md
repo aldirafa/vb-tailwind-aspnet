@@ -4,6 +4,8 @@ dotnet publish -c Release -o out
 
 The `out` folder holds the site with minified and compressed CSS. The server needs the ASP.NET Core 10 runtime, but neither the SDK nor Tailwind. Start the site with `dotnet MySite.dll`.
 
+Visual Studio saves publish profiles in `My Project/PublishProfiles`. To use one in a terminal, run `dotnet publish -p:PublishProfile=ProfileName`.
+
 The result is an ordinary ASP.NET Core app, so Microsoft's guides for [IIS](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/), [Linux with Nginx](https://learn.microsoft.com/aspnet/core/host-and-deploy/linux-nginx) and [Azure App Service](https://learn.microsoft.com/azure/app-service/quickstart-dotnetcore) apply.
 
 ## Things to check

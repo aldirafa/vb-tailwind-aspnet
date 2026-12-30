@@ -4,6 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>VbTailwindRootNamespace</RootNamespace>
     <StartupObject>$(RootNamespace).Program</StartupObject>
+    <!-- The default for Visual Basic, but the SDK reads it too late to find publish profiles. -->
+    <AppDesignerFolder>My Project</AppDesignerFolder>
     <OptionStrict>On</OptionStrict>
     <OptionInfer>On</OptionInfer>
     <OptionExplicit>On</OptionExplicit>

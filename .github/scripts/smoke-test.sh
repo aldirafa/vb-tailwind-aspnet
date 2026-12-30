@@ -32,10 +32,20 @@ dotnet build -warnaserror
 dotnet build -warnaserror
 grep -q '#123456' wwwroot/css/app.css && echo "ok: the new color is in the CSS"
 
-echo "Publishing from a clean folder"
+echo "Publishing from a clean folder, with a profile where Visual Studio saves it"
 rm -rf bin obj wwwroot/css
-dotnet publish -c Release -o "$work/out" -warnaserror
-cd "$work/out"
+mkdir -p "My Project/PublishProfiles"
+cat > "My Project/PublishProfiles/Folder.pubxml" <<'XML'
+<Project>
+  <PropertyGroup>
+    <PublishDir>from-profile/</PublishDir>
+  </PropertyGroup>
+</Project>
+XML
+dotnet publish -c Release -p:PublishProfile=Folder -warnaserror
+cd from-profile
+echo "ok: the publish profile is used"
+if [[ -e "My Project" ]]; then echo "FAILED: development settings were published"; exit 1; fi
 
 server=
 stop() { [[ -z "$server" ]] || { kill "$server" 2>/dev/null; wait "$server" 2>/dev/null; } || true; server=; }
